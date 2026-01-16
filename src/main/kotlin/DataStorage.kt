@@ -40,6 +40,7 @@ class DataStorage {
             nickname.toByteArray(Charsets.UTF_8).size == 2 &&
             nickname.toByteArray(Charsets.UTF_8).size < nicknameStorage[uid]!!.toByteArray(Charsets.UTF_8).size
         ) return
+        println("닉네임 재할당 uid: ${uid}, 이전닉: ${nicknameStorage[uid]} 현재닉: $nickname")
         nicknameStorage[uid] = nickname
     }
 

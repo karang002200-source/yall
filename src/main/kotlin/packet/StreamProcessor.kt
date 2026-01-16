@@ -66,7 +66,7 @@ class StreamProcessor(private val dataStorage: DataStorage) {
                 if (innerOffset + 6 + possibleNameLength <= packet.size) {
                     val possibleNameBytes = packet.copyOfRange(innerOffset + 6, innerOffset + 6 + possibleNameLength)
                     if (hasPossibilityNickname(String(possibleNameBytes, Charsets.UTF_8))) {
-//                        println("1번 패턴에서 발견: ${String(possibleNameBytes, Charsets.UTF_8)}")
+                        println("1번 패턴에서 발견: ${String(possibleNameBytes, Charsets.UTF_8)}")
                         dataStorage.appendNickname(info.value, String(possibleNameBytes, Charsets.UTF_8))
                         originOffset++
                     }
@@ -77,7 +77,7 @@ class StreamProcessor(private val dataStorage: DataStorage) {
                 if (packet.size >= innerOffset + possibleNameLength + 3 && possibleNameLength.toInt() != 0) {
                     val possibleNameBytes = packet.copyOfRange(innerOffset + 3, innerOffset + possibleNameLength + 3)
                     if (hasPossibilityNickname(String(possibleNameBytes, Charsets.UTF_8))) {
-//                        println("2번 패턴에서 발견: ${String(possibleNameBytes, Charsets.UTF_8)}")
+                        println("2번 패턴에서 발견: ${String(possibleNameBytes, Charsets.UTF_8)}")
                         dataStorage.appendNickname(info.value, String(possibleNameBytes, Charsets.UTF_8))
                         originOffset++
                     }
@@ -89,7 +89,7 @@ class StreamProcessor(private val dataStorage: DataStorage) {
                     if (packet.size > innerOffset + possibleNameLength + 6){
                     val possibleNameBytes = packet.copyOfRange(innerOffset + 6, innerOffset + possibleNameLength + 6)
                     if (hasPossibilityNickname(String(possibleNameBytes, Charsets.UTF_8))) {
-//                        println("신규 패턴에서 발견: ${String(possibleNameBytes, Charsets.UTF_8)}")
+                        println("신규 패턴에서 발견: ${String(possibleNameBytes, Charsets.UTF_8)}")
                         dataStorage.appendNickname(info.value, String(possibleNameBytes, Charsets.UTF_8))
                         originOffset++
                     }
@@ -218,6 +218,7 @@ class StreamProcessor(private val dataStorage: DataStorage) {
 
         val np = packet.copyOfRange(offset + 1, offset + nicknameLength + 1)
 
+        println("0번 패턴에서 발견: ${String(np, Charsets.UTF_8)}")
         dataStorage.appendNickname(playerInfo.value, String(np, Charsets.UTF_8))
 
         return true
